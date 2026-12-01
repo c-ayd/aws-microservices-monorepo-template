@@ -9,6 +9,7 @@ using Common.Http.DependencyInjection;
 using AuthService.Application.Features.AccountEndpoints.VerifyEmail;
 using AuthService.Application.Features.AccountEndpoints.ForgotPassword;
 using AuthService.Application.Features.AccountEndpoints.ResetPassword;
+using AuthService.Application.Features.AccountEndpoints.ResendVerifyEmail;
 
 namespace AuthService.Application.Features.AccountEndpoints
 {
@@ -37,6 +38,8 @@ namespace AuthService.Application.Features.AccountEndpoints
                 .AddValidation<CloseSessionsRequest>();
 
             group.MapPost("/verify-email", VerifyEmailHandler.HandleAsync);
+            group.MapPost("/resend-verify-email", ResendVerifyEmailHandler.HandleAsync)
+                .AddValidation<ResendVerifyEmailRequest>();
 
             group.MapPost("/forgot-password", ForgotPasswordHandler.HandleAsync)
                 .AddValidation<ForgotPasswordRequest>();
